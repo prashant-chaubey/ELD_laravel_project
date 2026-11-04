@@ -98,7 +98,7 @@ class LoginMobileApiController extends Controller
                     } else {
 
                         return response()->json([
-                            'status'     => "failure",
+                            'status'     => "conflict",
                             'success'    => false,
                             'statusCode' => 409,
                             'message'    => "You are already logged in on another device.",
