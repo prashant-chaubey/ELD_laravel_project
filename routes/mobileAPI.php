@@ -15,13 +15,15 @@ use App\Http\Controllers\Mobile\API\BluetoothAPIController;
 use App\Http\Controllers\Mobile\API\DashboardMobieAPIController;
 use App\Http\Controllers\Mobile\API\DocumentMobileAPIController;
 use App\Http\Controllers\Mobile\API\ActivityLogMobileAPIController;
+use App\Http\Controllers\Mobile\API\ChatAPIController;
 use App\Http\Controllers\Mobile\API\GroupAssignMobileApiController;
 use App\Http\Controllers\Mobile\API\NotificationMobileAPIController;
 use App\Http\Controllers\Mobile\API\DOTInspectionMobileAPIController;
 use App\Http\Controllers\Mobile\API\HOSUnsignedLogMobileAPIController;
 use App\Http\Controllers\Mobile\API\InspectionReportMobileAPIController;
 use App\Http\Controllers\Mobile\API\UserDeviceAPIController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Mobile\API\ErrorAPIController;
+use Ratchet\Http\Router;
 
 // Public routes
 Route::post('user/mobile/login', [LoginMobileAPIController::class, 'mobile_login']);
@@ -30,18 +32,25 @@ Route::post('forgot/mobile/password/{email}', [UserMobileAPIController::class, '
 
 Route::post('reset/mobile/password/{email}', [UserMobileAPIController::class, 'store']);
 
+Route::middleware(['auth:mobileAPI', 'mobileAPI'])->group(function () {
+
+    Route::post("check/user/access/token", [LoginMobileApiController::class, 'checkAccessToken']);
+});
+
 // Protected routes (requires mobileAPI guard)
 Route::middleware(['auth:mobileAPI', 'DrCheckMobile', 'mobileAPI'])->group(function () {
 
     Route::get('config/data', [AppConfigAPIController::class, 'app_config_data']);
 
-    Route::post("/check/user/access/token", [LoginMobileApiController::class, 'checkAccessToken']);
-
     Route::post("user/device/notify", [UserDeviceAPIController::class, "store"]);
+
+    Route::post('save/image/message', [UserMobileAPIController::class, 'save_image_message']);
 
     Route::post('new/change/mobile/duty/status', [HOSMobileAPIController::class, 'new_change_mobile_duty_status']);
 
     Route::get('change/mobile/duty/status/{id}/{lat}/{long}/{text}', [HOSMobileAPIController::class, 'change_mobile_duty_status']);
+
+    Route::get('new/dashboard/mobile/data/index', [DashboardMobieAPIController::class, 'new_dashboard_data_index'])->name('new.dashboard.mobile.data');
 
     Route::get('dashboard/mobile/data', [DashboardMobieAPIController::class, 'dashboard_data_index'])->name('dashboard.mobile.data');
 
@@ -49,11 +58,18 @@ Route::middleware(['auth:mobileAPI', 'DrCheckMobile', 'mobileAPI'])->group(funct
 
     Route::post('hos/form/edit/activity', [ActivityLogMobileAPIController::class, 'store']);
 
-    Route::get('hos/mobile/data/{start}/{end}', [HOSMobileAPIController::class, 'hos_mobile_data']);
+    Route::get("chat/data", [ChatAPIController::class, "index"]);
+
+    // Error log route
+    Route::post("error/data/log", [ErrorAPIController::class, 'error_data_save']);
+
+    Route::get('hos/mobile/log/data', [HOSMobileAPIController::class, 'hos_mobile_data']);
 
     Route::get('hos/mobile/data/test/{start}/{end}', [HOSMobileAPIController::class, 'hos_mobile_test_data'])->name('hos.data.mobile.test');
 
     Route::get('hos/mobile/graph/data/{date}', [HOSMobileAPIController::class, 'graph_hos_chart_data']);
+
+    Route::post("hos/mobile/graph/log/edit", [HOSMobileAPIController::class, "mobile_hos_duty_status_log_edit_insert"]);
 
     Route::resource('document/mobile/data', DocumentMobileAPIController::class);
 
@@ -79,7 +95,7 @@ Route::middleware(['auth:mobileAPI', 'DrCheckMobile', 'mobileAPI'])->group(funct
 
     Route::get('approval/mobile/request', [ApprovalMobileAPIController::class, 'index']);
 
-    Route::post('approval/mobile/request/{type}/{accept}', [ApprovalMobileAPIController::class, 'approval_func']);
+    Route::post('approval/mobile/request/data/log', [ApprovalMobileAPIController::class, 'approval_func']);
 
     Route::post('insert/bluetooth-data', [BluetoothAPIController::class, "create"]);
 
@@ -122,6 +138,4 @@ Route::middleware(['auth:mobileAPI', 'DrCheckMobile', 'mobileAPI'])->group(funct
     Route::post('group/assign/mobile/data/update/{id}', [GroupAssignMobileApiController::class, 'post_update']);
 
     Route::get('user/mobile/logout/{id}', [LoginMobileApiController::class, 'logout']);
-
 });
-

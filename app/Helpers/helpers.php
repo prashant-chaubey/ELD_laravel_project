@@ -967,7 +967,7 @@ if (!function_exists("check_eld_rules")) {
                                                         })
 
                                                         // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                                         ->whereRaw(
 
                                                             "IFNULL(end_log_time, ?) != ?",
@@ -1181,7 +1181,7 @@ if (!function_exists("check_eld_rules")) {
                                                             $subQuery
 
                                                                 // Check for logs where any part of the range between $create and $last overlaps with start_log_time and end_log_time
-    
+
                                                                 ->where(
 
                                                                     function ($overlapQuery) use ($create, $last, $currentTime) {
@@ -1216,7 +1216,7 @@ if (!function_exists("check_eld_rules")) {
                                                                 )
 
                                                                 // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                                                 ->whereRaw(
 
                                                                     "IFNULL(end_log_time, ?) != ?",
@@ -1475,7 +1475,7 @@ if (!function_exists("check_eld_rules")) {
                                                         $subQuery
 
                                                             // Check for logs where any part of the range between $create and $last overlaps with start_log_time and end_log_time
-    
+
                                                             ->where(function ($overlapQuery) use ($create, $last, $currentTime) {
 
                                                                 $overlapQuery
@@ -1506,7 +1506,7 @@ if (!function_exists("check_eld_rules")) {
                                                             })
 
                                                             // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                                             ->whereRaw(
 
                                                                 "IFNULL(end_log_time, ?) != ?",
@@ -1687,7 +1687,7 @@ if (!function_exists("check_eld_rules")) {
                                                         $subQuery
 
                                                             // Check for logs where any part of the range between $create and $last overlaps with start_log_time and end_log_time
-    
+
                                                             ->where(function ($overlapQuery) use ($create, $last, $currentTime) {
 
                                                                 $overlapQuery
@@ -1718,7 +1718,7 @@ if (!function_exists("check_eld_rules")) {
                                                             })
 
                                                             // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                                             ->whereRaw(
 
                                                                 "IFNULL(end_log_time, ?) != ?",
@@ -1917,17 +1917,11 @@ function secondsToTime($seconds)
 
 //This is used to select start and end time of the log
 function create_end_time(
-
     $startRow,
-
     $startTime,
-
     $lastRow,
-
     $endTime,
-
     $currentTime
-
 ) {
 
     $create = $startRow->start_log_time;
@@ -3460,7 +3454,7 @@ function driver_log_time_data($id, $time)
 
                 "note" =>
 
-                    $activityLog && $activityLog != "null"
+                $activityLog && $activityLog != "null"
 
                     ? $activityLog->notes
 
@@ -3558,7 +3552,7 @@ function driver_log_time_data($id, $time)
             $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                 // Check if there's overlap between the time range and log times, excluding exact matches with $create and $last
-    
+
                 $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                     $q->where("start_log_time", ">=", $create)
@@ -3566,7 +3560,7 @@ function driver_log_time_data($id, $time)
                         ->where("start_log_time", "<=", $last)
 
                         // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                         ->whereRaw("? != start_log_time", [$last])
 
                         ->whereRaw("IFNULL(end_log_time, ?) != ?", [
@@ -3598,7 +3592,7 @@ function driver_log_time_data($id, $time)
                                 ])
 
                                 // Exclude cases where $create equals end_log_time or $last equals start_log_time
-        
+
                                 ->whereRaw("? != start_log_time", [$last])
 
                                 ->whereRaw("IFNULL(end_log_time, ?) != ?", [
@@ -4112,7 +4106,7 @@ function driver_log_time_st_et($id, $time)
             $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                 // Check if there's overlap between the time range and log times, excluding exact matches with $create and $last
-    
+
                 $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                     $q->where("start_log_time", ">=", $create)
@@ -4120,7 +4114,7 @@ function driver_log_time_st_et($id, $time)
                         ->where("start_log_time", "<=", $last)
 
                         // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                         ->whereRaw("? != start_log_time", [$last])
 
                         ->whereRaw("IFNULL(end_log_time, ?) != ?", [
@@ -4152,7 +4146,7 @@ function driver_log_time_st_et($id, $time)
                                 ])
 
                                 // Exclude cases where $create equals end_log_time or $last equals start_log_time
-        
+
                                 ->whereRaw("? != start_log_time", [$last])
 
                                 ->whereRaw("IFNULL(end_log_time, ?) != ?", [
@@ -4228,7 +4222,7 @@ function driver_log_time_st_et($id, $time)
                         $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                             // Check if there's overlap between the time range and log times, excluding exact matches with $create and $last
-    
+
                             $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                                 $q->where("start_log_time", ">=", $create)
@@ -4236,7 +4230,7 @@ function driver_log_time_st_et($id, $time)
                                     ->where("start_log_time", "<=", $last)
 
                                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                     ->whereRaw("? != start_log_time", [$last])
 
                                     ->whereRaw("IFNULL(end_log_time, ?) != ?", [
@@ -4268,7 +4262,7 @@ function driver_log_time_st_et($id, $time)
                                             )
 
                                             // Exclude cases where $create equals end_log_time or $last equals start_log_time
-        
+
                                             ->whereRaw("? != start_log_time", [
 
                                                 $last,
@@ -4310,7 +4304,7 @@ function driver_log_time_st_et($id, $time)
                                 $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                                     // Check if there's overlap between the time range and log times, excluding exact matches with $create and $last
-    
+
                                     $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                                         $q->where(
@@ -4334,7 +4328,7 @@ function driver_log_time_st_et($id, $time)
                                             )
 
                                             // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                             ->whereRaw("? != start_log_time", [
 
                                                 $last,
@@ -4370,7 +4364,7 @@ function driver_log_time_st_et($id, $time)
                                                     )
 
                                                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-        
+
                                                     ->whereRaw(
 
                                                         "? != start_log_time",
@@ -4404,7 +4398,7 @@ function driver_log_time_st_et($id, $time)
                                 $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                                     // Check if there's overlap between the time range and log times, excluding exact matches with $create and $last
-    
+
                                     $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                                         $q->where(
@@ -4428,7 +4422,7 @@ function driver_log_time_st_et($id, $time)
                                             )
 
                                             // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                             ->whereRaw("? != start_log_time", [
 
                                                 $last,
@@ -4464,7 +4458,7 @@ function driver_log_time_st_et($id, $time)
                                                     )
 
                                                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-        
+
                                                     ->whereRaw(
 
                                                         "? != start_log_time",
@@ -4498,7 +4492,7 @@ function driver_log_time_st_et($id, $time)
                                 $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                                     // Check if there's overlap between the time range and log times, excluding exact matches with $create and $last
-    
+
                                     $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                                         $q->where(
@@ -4522,7 +4516,7 @@ function driver_log_time_st_et($id, $time)
                                             )
 
                                             // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                             ->whereRaw("? != start_log_time", [
 
                                                 $last,
@@ -4558,7 +4552,7 @@ function driver_log_time_st_et($id, $time)
                                                     )
 
                                                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-        
+
                                                     ->whereRaw(
 
                                                         "? != start_log_time",
@@ -5138,8 +5132,8 @@ function safety_score_calculation($userId, $start, $end)
     // Calculate percentages
     $percentages = collect($categories)->map(
         fn($count) => $totalDrivers > 0
-        ? round(($count / $totalDrivers) * 100, 2)
-        : 0
+            ? round(($count / $totalDrivers) * 100, 2)
+            : 0
     );
 
     if ($data && count($data) > 0) {
@@ -5523,7 +5517,7 @@ function cycle_calculation_dual(
                                 $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                                     // Check if there's overlap between the time range and log times, excluding exact matches with $create and $last
-    
+
                                     $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                                         $q->where(
@@ -5547,7 +5541,7 @@ function cycle_calculation_dual(
                                             )
 
                                             // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                             ->whereRaw("? != start_log_time", [
 
                                                 $last,
@@ -5583,7 +5577,7 @@ function cycle_calculation_dual(
                                                     )
 
                                                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-        
+
                                                     ->whereRaw(
 
                                                         "? != start_log_time",
@@ -5675,7 +5669,7 @@ function cycle_calculation_dual(
                                 $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                                     // Check if there's overlap between the time range and log times, excluding exact matches with $create and $last
-    
+
                                     $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                                         $q->where(
@@ -5699,7 +5693,7 @@ function cycle_calculation_dual(
                                             )
 
                                             // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                             ->whereRaw("? != start_log_time", [
 
                                                 $last,
@@ -5735,7 +5729,7 @@ function cycle_calculation_dual(
                                                     )
 
                                                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-        
+
                                                     ->whereRaw(
 
                                                         "? != start_log_time",
@@ -5824,7 +5818,7 @@ function cycle_calculation_dual(
                                 $subQuery
 
                                     // Check for logs where any part of the range between $create and $last overlaps with start_log_time and end_log_time
-    
+
                                     ->where(function ($overlapQuery) use ($create, $last, $currentTime) {
 
                                         $overlapQuery
@@ -5849,7 +5843,7 @@ function cycle_calculation_dual(
                                     })
 
                                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                     ->whereRaw("IFNULL(end_log_time, ?) != ?", [
 
                                         $currentTime,
@@ -5949,7 +5943,7 @@ function cycle_calculation_dual(
                         $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                             // Check if there's overlap between the time range and log times, excluding exact matches with $create and $last
-    
+
                             $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                                 $q->where("start_log_time", ">=", $create)
@@ -5957,7 +5951,7 @@ function cycle_calculation_dual(
                                     ->where("start_log_time", "<=", $last)
 
                                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                                     ->whereRaw("? != start_log_time", [$last])
 
                                     ->whereRaw("IFNULL(end_log_time, ?) != ?", [
@@ -5989,7 +5983,7 @@ function cycle_calculation_dual(
                                             )
 
                                             // Exclude cases where $create equals end_log_time or $last equals start_log_time
-        
+
                                             ->whereRaw("? != start_log_time", [
 
                                                 $last,
@@ -6041,7 +6035,6 @@ function cycle_calculation_dual(
                 if (count($data[0]) > 0) {
 
                     $totalCycleData = array_merge($totalCycleData, $data[0]);
-
                 }
             }
         }
@@ -7252,15 +7245,15 @@ function safety_driver_score_calculation($userId, $start, $end)
 
                             100 -
 
-                            ($HAEarned +
+                                ($HAEarned +
 
-                                $HBEarned +
+                                    $HBEarned +
 
-                                $HSEarned +
+                                    $HSEarned +
 
-                                $HTEarned +
+                                    $HTEarned +
 
-                                $SPDEarned)
+                                    $SPDEarned)
 
                         )
 
@@ -7399,7 +7392,7 @@ function calculation_of_safety_events(
 
         $logEndTime = Carbon::parse($logEndTime);
 
-        $device = $data->vehicle->devices;
+        $device = $data->vehicle?->devices;
 
         if ($device && count($device) > 0) {
 
@@ -8033,7 +8026,7 @@ function safety_score_driver_calculation($id, $start = null, $end = null)
                 $subQuery
 
                     // Check for logs where any part of the range between $create and $last overlaps with start_log_time and end_log_time
-    
+
                     ->where(function ($overlapQuery) use ($create, $last, $currentTime) {
 
                         $overlapQuery
@@ -8050,7 +8043,7 @@ function safety_score_driver_calculation($id, $start = null, $end = null)
                     })
 
                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                     ->whereRaw("IFNULL(end_log_time, ?) != ?", [
 
                         $currentTime,
@@ -8211,7 +8204,7 @@ function event_per_driver_miles($id, $start, $end)
                 $subQuery
 
                     // Check for logs where any part of the range between $create and $last overlaps with start_log_time and end_log_time
-    
+
                     ->where(function ($overlapQuery) use ($create, $last, $currentTime) {
 
                         $overlapQuery
@@ -8228,7 +8221,7 @@ function event_per_driver_miles($id, $start, $end)
                     })
 
                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                     ->whereRaw("IFNULL(end_log_time, ?) != ?", [
 
                         $currentTime,
@@ -8379,7 +8372,7 @@ function driver_total_drive($id, $start, $end)
                 $subQuery
 
                     // Check for logs where any part of the range between $create and $last overlaps with start_log_time and end_log_time
-    
+
                     ->where(function ($overlapQuery) use ($create, $last, $currentTime) {
 
                         $overlapQuery
@@ -8396,7 +8389,7 @@ function driver_total_drive($id, $start, $end)
                     })
 
                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                     ->whereRaw("IFNULL(end_log_time, ?) != ?", [
 
                         $currentTime,
@@ -8545,7 +8538,7 @@ function calculating_event_safety_score_factor($id, $start, $end)
                 $subQuery
 
                     // Check for logs where any part of the range between $create and $last overlaps with start_log_time and end_log_time
-    
+
                     ->where(function ($overlapQuery) use ($create, $last, $currentTime) {
 
                         $overlapQuery
@@ -8562,7 +8555,7 @@ function calculating_event_safety_score_factor($id, $start, $end)
                     })
 
                     // Exclude cases where $create equals end_log_time or $last equals start_log_time
-    
+
                     ->whereRaw("IFNULL(end_log_time, ?) != ?", [
 
                         $currentTime,
@@ -8946,7 +8939,7 @@ function log_time_left_data($id)
                     ->where(function ($query) use ($create, $last, $currentTime) {
 
                         // Check if $create falls between start_log_time and end_log_time, or matches start_log_time
-    
+
                         $query
 
                             ->where(function ($subQuery) use ($create, $last, $currentTime) {
@@ -8971,9 +8964,9 @@ function log_time_left_data($id)
 
                                                     'COALESCE(end_log_time, "' .
 
-                                                    $currentTime .
+                                                        $currentTime .
 
-                                                    '")'
+                                                        '")'
 
                                                 ),
 
@@ -8988,7 +8981,7 @@ function log_time_left_data($id)
                             })
 
                             // Check if $last falls between start_log_time and end_log_time, or matches end_log_time
-    
+
                             ->orWhere(function ($subQuery) use ($last, $currentTime) {
 
                                 $subQuery
@@ -9003,9 +8996,9 @@ function log_time_left_data($id)
 
                                                     'COALESCE(end_log_time, "' .
 
-                                                    $currentTime .
+                                                        $currentTime .
 
-                                                    '")'
+                                                        '")'
 
                                                 ),
 
@@ -9022,9 +9015,9 @@ function log_time_left_data($id)
 
                                             'COALESCE(end_log_time, "' .
 
-                                            $currentTime .
+                                                $currentTime .
 
-                                            '")'
+                                                '")'
 
                                         ),
 
@@ -9049,7 +9042,7 @@ function log_time_left_data($id)
                     ->where(function ($query) use ($create, $last, $currentTime) {
 
                         // Check if $create falls between start_log_time and end_log_time, or matches start_log_time
-    
+
                         $query
 
                             ->where(function ($subQuery) use ($create, $last, $currentTime) {
@@ -9074,9 +9067,9 @@ function log_time_left_data($id)
 
                                                     'COALESCE(end_log_time, "' .
 
-                                                    $currentTime .
+                                                        $currentTime .
 
-                                                    '")'
+                                                        '")'
 
                                                 ),
 
@@ -9091,7 +9084,7 @@ function log_time_left_data($id)
                             })
 
                             // Check if $last falls between start_log_time and end_log_time, or matches end_log_time
-    
+
                             ->orWhere(function ($subQuery) use ($last, $currentTime) {
 
                                 $subQuery
@@ -9106,9 +9099,9 @@ function log_time_left_data($id)
 
                                                     'COALESCE(end_log_time, "' .
 
-                                                    $currentTime .
+                                                        $currentTime .
 
-                                                    '")'
+                                                        '")'
 
                                                 ),
 
@@ -9125,9 +9118,9 @@ function log_time_left_data($id)
 
                                             'COALESCE(end_log_time, "' .
 
-                                            $currentTime .
+                                                $currentTime .
 
-                                            '")'
+                                                '")'
 
                                         ),
 
@@ -9162,7 +9155,7 @@ function log_time_left_data($id)
                             ->where(function ($query) use ($create, $last, $currentTime) {
 
                                 // Check if $create falls between start_log_time and end_log_time, or matches start_log_time
-    
+
                                 $query
 
                                     ->where(function ($subQuery) use ($create, $last, $currentTime) {
@@ -9187,9 +9180,9 @@ function log_time_left_data($id)
 
                                                             'COALESCE(end_log_time, "' .
 
-                                                            $currentTime .
+                                                                $currentTime .
 
-                                                            '")'
+                                                                '")'
 
                                                         ),
 
@@ -9212,7 +9205,7 @@ function log_time_left_data($id)
                                     })
 
                                     // Check if $last falls between start_log_time and end_log_time, or matches end_log_time
-    
+
                                     ->orWhere(function ($subQuery) use ($last, $currentTime) {
 
                                         $subQuery
@@ -9235,9 +9228,9 @@ function log_time_left_data($id)
 
                                                             'COALESCE(end_log_time, "' .
 
-                                                            $currentTime .
+                                                                $currentTime .
 
-                                                            '")'
+                                                                '")'
 
                                                         ),
 
@@ -9254,9 +9247,9 @@ function log_time_left_data($id)
 
                                                     'COALESCE(end_log_time, "' .
 
-                                                    $currentTime .
+                                                        $currentTime .
 
-                                                    '")'
+                                                        '")'
 
                                                 ),
 
@@ -9399,9 +9392,9 @@ function log_time_left_data($id)
 
                                             )->diffInSeconds(
 
-                                                    Carbon::parse($vehStartTime)
+                                                Carbon::parse($vehStartTime)
 
-                                                );
+                                            );
 
                                             $totalCountDrive += $timSec;
                                         }
@@ -9520,9 +9513,9 @@ function log_time_left_data($id)
 
                                         )->diffInSeconds(
 
-                                                Carbon::parse($vehStartTime)
+                                            Carbon::parse($vehStartTime)
 
-                                            );
+                                        );
 
                                         $totalCountDrive += $timSec;
                                     }
@@ -10644,133 +10637,77 @@ function graph_hos_chart($id, $startTime, $endTime, $currentTime)
     $viol = check_eld_rules($id, $startTime, $endTime);
 
     $distinctVehicleIds = DriverShiftLog::where("driver_id", $id)
-
         ->where("is_add_approved", 1)
-
         ->where(function ($query) use ($create, $last, $currentTime) {
-
             $query->where(function ($subQuery) use ($create, $last, $currentTime) {
-
                 $subQuery->where(function ($q) use ($create, $last, $currentTime) {
-
                     $q->where("start_log_time", ">=", $create)
-
                         ->where("start_log_time", "<=", $last)
-
                         ->orWhere(function ($query) use ($create, $last, $currentTime) {
-
                             $query
-
                                 ->whereRaw("IFNULL(end_log_time, ?) >= ?", [
-
                                     $currentTime,
-
                                     $create,
-
                                 ])
-
                                 ->whereRaw("IFNULL(end_log_time, ?) <= ?", [
-
                                     $currentTime,
-
                                     $last,
-
                                 ]);
                         })
-
                         ->orWhere(function ($q2) use ($create, $last, $currentTime) {
-
                             $q2->where("start_log_time", "<=", $create)
-
                                 ->whereRaw("IFNULL(end_log_time, ?) >= ?", [
-
                                     $currentTime,
-
                                     $last,
-
                                 ]);
                         })
-
                         ->orWhere(function ($q3) use ($create) {
-
                             $q3->whereColumn("end_log_time", "start_log_time")
-
                                 ->orWhereRaw("end_log_time = ?", [$create]);
                         });
                 });
             });
         })
-
         ->select("vehicle_id", "start_log_time") // Add start_log_time to select
-
         ->orderBy("start_log_time", "asc")
-
         ->distinct()
-
         ->pluck("vehicle_id");
 
     // Get distinct vehicle records
-
     $distinctVehicles = Vehicle::whereIn("id", $distinctVehicleIds)->get();
 
     $driverShift = DriverShiftLog::where("driver_id", $id)
-
         ->where("is_add_approved", 1)
-
         ->where(function ($query) use ($create, $last, $currentTime) {
-
             $query->where(function ($subQuery) use ($create, $last, $currentTime) {
-
                 // Check if there is any overlap between the time range and the log times
-    
                 $subQuery->where(function ($q) use ($create, $last, $currentTime) {
-
                     // Check if the log's start time is within the range of create and last
-    
                     $q->where("start_log_time", ">=", $create)
-
                         ->where("start_log_time", "<=", $last)
-
                         // Check if the log's end time is within the range of create and last
-    
                         ->orWhere(function ($query) use ($create, $last, $currentTime) {
-
                             $query
-
                                 ->whereRaw("IFNULL(end_log_time, ?) >= ?", [
-
                                     $currentTime,
-
                                     $create,
-
                                 ])
-
                                 ->whereRaw("IFNULL(end_log_time, ?) <= ?", [
-
                                     $currentTime,
-
                                     $last,
-
                                 ]);
                         })
-
                         // Check if the log encompasses the range between create and last
-    
                         ->orWhere(function ($q2) use ($create, $last, $currentTime) {
-
                             $q2->where("start_log_time", "<=", $create)
-
                                 ->whereRaw("IFNULL(end_log_time, ?) >= ?", [
-
                                     $currentTime,
-
                                     $last,
-
                                 ]);
                         })
 
                         // Check if end_log_time equals start_log_time or create
-    
+
                         ->orWhere(function ($q3) use ($create) {
 
                             $q3->whereColumn("end_log_time", "start_log_time")
@@ -10813,11 +10750,11 @@ function graph_hos_chart($id, $startTime, $endTime, $currentTime)
 
                 ->first();
 
-            $log = $data->current_shift_status;
+            $shiftId = $data->current_shift_status;
 
-            $logs = ListOption::where("list_id", "driving_status")
+            $shiftName = ListOption::where("list_id", "driving_status")
 
-                ->where("option_id", $log)
+                ->where("option_id", $shiftId)
 
                 ->pluck("title")
 
@@ -10827,25 +10764,25 @@ function graph_hos_chart($id, $startTime, $endTime, $currentTime)
 
             $endTimeFormatted = Carbon::parse($last)->format("H:i:s");
 
-            if ($startTimeFormatted != $endTimeFormatted) {
-
-                $datass[] = [
-
-                    $data->id,
-
-                    $log,
-
-                    $logs,
-
-                    $startTimeFormatted,
-
-                    $endTimeFormatted,
-
-                    $vehicle ? $vehicle->name : '',
-
-                ];
+            // Skip zero-duration logs
+            if ($startTimeFormatted === $endTimeFormatted) {
+                continue;
             }
+
+            $datass[] = [
+                $data->id,
+                $shiftId,
+                $shiftName,
+                $startTimeFormatted,
+                $endTimeFormatted,
+                $vehicle ? $vehicle->name : '',
+            ];
         }
+
+        // Remove logs having same start and end time
+        $datass = array_values(array_filter($datass, function ($log) {
+            return $log[3] !== $log[4]; // start_time != end_time
+        }));
 
         $datass = insertMissingLogs($datass);
 
@@ -10854,13 +10791,10 @@ function graph_hos_chart($id, $startTime, $endTime, $currentTime)
         if ($arrayLen > 0) {
 
             $startTime = Carbon::parse($startTime)->startOfDay();
-
             $currentTimeStart = Carbon::parse($currentTime)->startOfDay();
 
             $startTimeHI = Carbon::parse($startTime)->format("H:i:s");
-
             $currentHI = Carbon::parse($currentTime)->format("H:i:s");
-
             $endTimeHI = Carbon::parse($endTime)->format("H:i:s");
 
             $startTimeLogData = $datass[0][3];
@@ -10879,28 +10813,21 @@ function graph_hos_chart($id, $startTime, $endTime, $currentTime)
                 array_unshift($datass, $newLog);
             }
 
-            $arrayLogLength = count($datass);
-
-            $lastLogData = $datass[$arrayLogLength - 1][4];
+            // Get the actual last index after any modification
+            $lastIndex = count($datass) - 1;
+            $lastLogData = $datass[$lastIndex][4];
 
             if ($startTime == $currentTimeStart) {
 
                 if ($lastLogData != $currentHI) {
 
                     $datass[] = [
-
                         116,
-
                         1,
-
                         "Off duty",
-
-                        $datass[$arrayLen - 1][4],
-
+                        $lastLogData,
                         $currentHI,
-
-                        $datass[$arrayLen - 1][5],
-
+                        $datass[$lastIndex][5],
                     ];
                 }
             } else {
@@ -10908,32 +10835,22 @@ function graph_hos_chart($id, $startTime, $endTime, $currentTime)
                 if ($lastLogData != "23:59:59") {
 
                     $datass[] = [
-
                         116,
-
                         1,
-
                         "Off duty",
-
-                        $datass[$arrayLen - 1][4],
-
+                        $lastLogData,
                         "23:59:59",
-
-                        $datass[$arrayLen - 1][5],
-
+                        $datass[$lastIndex][5],
                     ];
                 }
             }
         } else {
 
             $startTime = Carbon::parse($startTime)->startOfDay();
-
             $currentTimeStart = Carbon::parse($currentTime)->startOfDay();
 
             $startTimeHI = Carbon::parse($startTime)->format("H:i:s");
-
             $currentHI = Carbon::parse($currentTime)->format("H:i:s");
-
             $endTimeHI = Carbon::parse($endTime)->format("H:i:s");
 
             if ($startTime == $currentTimeStart) {
@@ -10995,6 +10912,8 @@ function graph_hos_chart($id, $startTime, $endTime, $currentTime)
         ];
     }
 
+    $datass = web_merge_log_data_chart($datass, $currentTime);
+
     return [$datass, $distinctVehicles, $viol];
 }
 
@@ -11002,13 +10921,10 @@ function hos_date_data($id, $startTime, $endTime)
 {
 
     $rowTimess = null;
-
     $datass = [];
-
     $datas = [];
 
     $user = User::find($id);
-
     $userDriver = User::where("user_type", "U")
         ->where("id", "!=", $id)
         ->where("master_id", $user->master_id)
@@ -11091,32 +11007,32 @@ function hos_date_data($id, $startTime, $endTime)
                                 ->where("start_log_time", "<=", $last)
                                 // Check if the log's end time is within the range of create and last
                                 ->orWhere(function ($query) use ($create, $last, $currentTime) {
-                                $query
-                                    ->whereRaw(
-                                        "IFNULL(end_log_time, ?) >= ?",
-                                        [$currentTime, $create]
-                                    )
-                                    ->whereRaw(
-                                        "IFNULL(end_log_time, ?) <= ?",
-                                        [$currentTime, $last]
-                                    );
-                            })
+                                    $query
+                                        ->whereRaw(
+                                            "IFNULL(end_log_time, ?) >= ?",
+                                            [$currentTime, $create]
+                                        )
+                                        ->whereRaw(
+                                            "IFNULL(end_log_time, ?) <= ?",
+                                            [$currentTime, $last]
+                                        );
+                                })
                                 // Check if the log encompasses the range between create and last
                                 ->orWhere(function ($q2) use ($create, $last, $currentTime) {
-                                $q2->where("start_log_time", "<=", $create)
-                                    ->whereRaw("IFNULL(end_log_time, ?) >= ?", [
-                                        $currentTime,
-                                        $last,
-                                    ]);
-                            })
+                                    $q2->where("start_log_time", "<=", $create)
+                                        ->whereRaw("IFNULL(end_log_time, ?) >= ?", [
+                                            $currentTime,
+                                            $last,
+                                        ]);
+                                })
                                 // Check if end_log_time equals start_log_time or create
                                 ->orWhere(function ($q3) use ($create) {
-                                $q3->whereColumn(
-                                    "end_log_time",
-                                    "start_log_time"
-                                )
-                                    ->orWhereRaw("end_log_time = ?", [$create]);
-                            });
+                                    $q3->whereColumn(
+                                        "end_log_time",
+                                        "start_log_time"
+                                    )
+                                        ->orWhereRaw("end_log_time = ?", [$create]);
+                                });
                         });
                     });
                 })
@@ -11149,7 +11065,8 @@ function hos_date_data($id, $startTime, $endTime)
 
                     $lastTimeData = $aboveTimess;
 
-                    $time_start = $rowTimess->format("h:i A");
+                    $time_start = $rowTimess->format("Y-m-d H:i:s");
+                    $time_end = $aboveTimess->format("Y-m-d H:i:s");
 
                     $listLog = ListOption::where(
                         "option_id",
@@ -11178,7 +11095,6 @@ function hos_date_data($id, $startTime, $endTime)
 
                     $startLog = $datai;
 
-                    $time_end = Carbon::parse($aboveTimess)->format("h:i A");
 
                     $timeInSeconds = Carbon::parse($aboveTimess)->diffInSeconds(
                         Carbon::parse($rowTimess)
@@ -11205,246 +11121,92 @@ function hos_date_data($id, $startTime, $endTime)
 
                 $currentStartTime = Carbon::parse($currentTime)->startOfDay();
 
-                if ($create == $currentStartTime) {
+                if ($create->equalTo($currentStartTime)) {
 
-                    $creates = Carbon::parse($create)->format("h:i A");
-                    $currentStartTime = Carbon::parse($currentTime)->format(
-                        "h:i A"
-                    );
+                    // Today: create Off Duty until current time
+                    $creates = $create->format("Y-m-d H:i:s");
+                    $currentTimeValue = Carbon::parse($currentTime)->format("Y-m-d H:i:s");
 
-                    $durationStart = $currentTime->diffInSeconds($create);
+                    $durationStart = $create->diffInSeconds($currentTime);
 
-                    $startDataArr[] = [
-                        secondsToTime($durationStart),
-                        "Off duty",
-                        null,
-                        "",
-                        $creates,
-                        $currentStartTime,
-                        $locationStart,
-                        $odoMeter,
-                        $locationName,
-                        $engineHour,
-                    ];
+                    if ($durationStart > 0) {
+
+                        $startDataArr[] = [
+                            secondsToTime($durationStart),
+                            "Off duty",
+                            null,
+                            "",
+                            $creates,
+                            $currentTimeValue,
+                            $locationStart,
+                            $odoMeter,
+                            $locationName,
+                            $engineHour,
+                        ];
+                    }
                 } else {
 
-                    $creates = Carbon::parse($create)->format("h:i A");
+                    // Previous day: create Off Duty until end of day
+                    $creates = $create->format("Y-m-d H:i:s");
+                    $lasts = $last->format("Y-m-d H:i:s");
 
-                    $lasts = Carbon::parse($last)->format("h:i A");
+                    $durationStart = $create->diffInSeconds($last);
 
-                    $durationStart = $last->diffInSeconds($create);
+                    if ($durationStart > 0) {
 
-                    $startDataArr[] = [
-                        secondsToTime($durationStart),
-                        "Off duty",
-                        null,
-                        "",
-                        $creates,
-                        $lasts,
-                        $locationStart,
-                        $odoMeter,
-                        $locationName,
-                        $engineHour,
-                    ];
+                        $startDataArr[] = [
+                            secondsToTime($durationStart),
+                            "Off duty",
+                            null,
+                            "",
+                            $creates,
+                            $lasts,
+                            $locationStart,
+                            $odoMeter,
+                            $locationName,
+                            $engineHour,
+                        ];
+                    }
                 }
             }
 
-            $datass = insertHOSMissingLogs($datass);
-
-            $arraylen = count($datass);
-
-            if ($arraylen > 0) {
-
-                $firstDataLog = $datass[0][4];
-                $notesLog = $datass[0][2];
-                $vehicleLog = $datass[0][3];
-                $locationLog = $datass[0][6];
-                $odometerLog = $datass[0][7];
-                $locationName = $datass[0][8];
-                $engineHour = $datass[0][9];
-
-                $startLogTime = Carbon::parse($firstDataLog)->format("h:i A") != "12:00 AM";
-
-                if ($startLogTime) {
-
-                    $firstLogData = $logsData->first();
-
-                    $firstLogTime = create_end_time(
-                        $firstLogData,
-                        $start,
-                        $firstLogData,
-                        $end,
-                        $currentTime
-                    );
-
-                    $firstDataLog = Carbon::parse($firstLogTime[0]);
-
-                    $startDuration = $firstDataLog->diffInSeconds($start);
-
-                    if ($startDuration > 0) {
-
-                        $startDuration = secondsToTime($startDuration);
-
-                        $startDurationTime = Carbon::parse($start)->format(
-                            "h:i A"
-                        );
-
-                        $endTimeDuration = Carbon::parse($firstDataLog)->format(
-                            "h:i A"
-                        );
-
-                        $newLog = [
-                            $startDuration,
-                            "Off duty",
-                            $notesLog,
-                            $vehicleLog,
-                            $startDurationTime,
-                            $endTimeDuration,
-                            $locationLog,
-                            $odometerLog,
-                            $locationName,
-                            $engineHour
-                        ];
-
-                        array_unshift($datass, $newLog);
-                    }
-                }
-
-                $startDayTime = Carbon::parse($start)->startOfDay();
-
-                $currentTimeStart = Carbon::parse($currentTime)->startOfDay();
-
-                $currentHI = Carbon::parse($currentTime)->format("h:i A");
-
-                $arrayLogLen = count($datass);
-
-                if ($startDayTime == $currentTimeStart) {
-
-                    $startLogData = $logsData->last();
-
-                    $startLogTimeData = create_end_time(
-                        $startLogData,
-                        $start,
-                        $startLogData,
-                        $end,
-                        $currentTime
-                    );
-
-                    $startLogTimeStart = $startLogTimeData[1];
-
-                    $currentAddressData = $datass[$arrayLogLen - 1][6];
-
-                    $addressName = null;
-
-                    if (count($currentAddressData) > 0) {
-
-                        $addressName = fetchFullAddressName(
-
-                            $currentAddressData[0],
-
-                            $currentAddressData[1]
-
-                        );
-                    }
-
-                    if ($datass[$arrayLogLen - 1][5] != $currentHI) {
-
-                        $currentDuration = $currentTime->diffInSeconds(
-                            $startLogTimeStart
-                        );
-
-                        $currentDuration = secondsToTime($currentDuration);
-
-                        $datass[] = [
-                            $currentDuration, // Correct duration
-                            "Off duty", // Status
-                            $datass[$arraylen - 1][2], // Same null value
-                            $datass[$arraylen - 1][3], // Same location
-                            $datass[$arraylen - 1][5], // Start time of the new log
-                            $currentHI, // End time of the new log
-                            $datass[$arraylen - 1][6], // Same GPS coordinates
-                            $datass[$arraylen - 1][7], // Same distance
-                            $datass[$arraylen - 1][8],
-                            $datass[$arraylen - 1][9],
-                        ];
-                    }
-                } else {
-
-                    if ($datass[$arrayLogLen - 1][5] != "12:59 PM") {
-                        $start = Carbon::parse($start);
-                        $end = Carbon::parse($end);
-                        $lastTimeData = Carbon::parse($lastTimeData);
-                        $duration = $end->diffInSeconds($lastTimeData); // Ensure correct duration format
-
-                        if ($duration > 0) {
-
-                            $duration = secondsToTime($duration);
-
-                            // Insert the missing log with the calculated duration
-                            $datass[] = [
-                                $duration, // Correct duration
-                                "Off duty", // Status
-                                $datass[$arraylen - 1][2], // Same null value
-                                $datass[$arraylen - 1][3], // Same location
-                                $datass[$arraylen - 1][4], // Start time of the new log
-                                "12:59 PM", // End time of the new log
-                                [], // Same GPS coordinates
-                                $datass[$arraylen - 1][7], // Same distance
-                                $datass[$arraylen - 1][8],
-                                $datass[$arraylen - 1][9],
-                            ];
-                        }
-                    }
-                }
-
-
+            if (!empty($datass)) {
+                $datass = insertHOSMissingLogs($datass);
             } else {
-
                 $datass = $startDataArr;
             }
 
             $startlocation = [];
-
             $endlocation = [];
 
             $lastLogOdometer = null;
-
             $startLogOdometer = null;
-
             $diffDistance = 0;
-
             $engineHourFinal = 0;
-
             $startDateLocationName = null;
-
             $endDateLocationName = null;
 
-            if ($datass && count($datass) > 0) {
-
-                $arraylen = count($datass); // <-- add this line
+            if (!empty($datass)) {
 
                 $startLog = $datass[0];
-                $lastLog = $datass[$arraylen - 1];
+                $lastLog = $datass[count($datass) - 1];
 
-                if ($startLog && $lastLog) {
+                $startLogOdometer = $startLog[7];
+                $lastLogOdometer = $lastLog[7];
 
-                    $startlocation = [];
-                    $endlocation = [];
-
-                    $startLogOdometer = $startLog[7];
-                    $lastLogOdometer = $lastLog[7];
-
-                    if ($startLogOdometer > 0 && $lastLogOdometer > 0) {
-                        $diffDistance = $lastLogOdometer - $startLogOdometer;
-                    }
-
-                    $engineHourFinal = $lastLog[9];
-                    $startDateLocationName = $startLog[8];
-                    $endDateLocationName = $lastLog[8];
-
-                    $engineHourFinal = $engineHourFinal > 0 ? $engineHourFinal / 3600 : 0;
+                if (!is_null($startLogOdometer) && !is_null($lastLogOdometer)) {
+                    $diffDistance = $lastLogOdometer - $startLogOdometer;
                 }
+
+                $engineHourFinal = $lastLog[9] > 0
+                    ? $lastLog[9] / 3600
+                    : 0;
+
+                $startDateLocationName = $startLog[8];
+                $endDateLocationName = $lastLog[8];
             }
+
+            $datass = web_merge_log_data_1($datass, $currentTime);
 
             $dataViol = check_eld_rules($id, $start, $end);
 
@@ -11579,17 +11341,17 @@ function hos_date_data_test($id, $startTime, $endTime)
                     $query->where(function ($subQuery) use ($create, $last, $currentTime) {
 
                         // Check if there is any overlap between the time range and the log times
-    
+
                         $subQuery->where(function ($q) use ($create, $last, $currentTime) {
 
                             // Check if the log's start time is within the range of create and last
-    
+
                             $q->where("start_log_time", ">=", $create)
 
                                 ->where("start_log_time", "<=", $last)
 
                                 // Check if the log's end time is within the range of create and last
-    
+
                                 ->orWhere(function ($query) use ($create, $last, $currentTime) {
 
                                     $query
@@ -11612,7 +11374,7 @@ function hos_date_data_test($id, $startTime, $endTime)
                                 })
 
                                 // Check if the log encompasses the range between create and last
-    
+
                                 ->orWhere(function ($q2) use ($create, $last, $currentTime) {
 
                                     $q2->where("start_log_time", "<=", $create)
@@ -11627,7 +11389,7 @@ function hos_date_data_test($id, $startTime, $endTime)
                                 })
 
                                 // Check if end_log_time equals start_log_time or create
-    
+
                                 ->orWhere(function ($q3) use ($create) {
 
                                     $q3->whereColumn(
@@ -11935,13 +11697,9 @@ function hos_date_data_test($id, $startTime, $endTime)
             if ($arraylen > 0) {
 
                 $firstDataLog = $datass[0][4];
-
                 $notesLog = $datass[0][2];
-
                 $vehicleLog = $datass[0][3];
-
                 $locationLog = $datass[0][6];
-
                 $odometerLog = $datass[0][7];
 
                 $startLogTime =
@@ -12389,132 +12147,190 @@ function hos_date_data_test($id, $startTime, $endTime)
 
 function insertMissingLogs($data)
 {
+    if (empty($data)) {
+        return [];
+    }
+
+    // Sort by start time
+    usort($data, function ($a, $b) {
+        return strtotime($a[3]) <=> strtotime($b[3]);
+    });
 
     $result = [];
 
-    $idCounter = 200; // Start new IDs from 200 or any unique number
+    foreach ($data as $i => $log) {
 
-    for ($i = 0; $i < count($data) - 1; $i++) {
-
-        // Add the current log to the result
-
-        $result[] = $data[$i];
-
-        // Check if the end_time of the current log matches the start_time of the next log
-
-        $currentEndTime = $data[$i][4];
-
-        $nextStartTime = $data[$i + 1][3];
-
-        // If there's a mismatch, insert a new log
-
-        if ($currentEndTime !== $nextStartTime) {
-
-            $newLog = [
-
-                $data[$i][0], // Unique ID
-
-                1, // Same status
-
-                "Off duty", // Same status description
-
-                $currentEndTime, // Start time is the end time of the current log
-
-                $nextStartTime, // End time is the start time of the next log
-
-                $data[$i][5], // Same location (A02)
-
-            ];
-
-            $result[] = $newLog; // Add the new log to the result
-
+        // Skip invalid logs
+        if (strtotime($log[3]) >= strtotime($log[4])) {
+            continue;
         }
-    }
 
-    // Add the last log
-    if (count($data) > 0) {
+        $result[] = $log;
 
-        $result[] = $data[count($data) - 1];
+        if (!isset($data[$i + 1])) {
+            continue;
+        }
+
+        $currentEnd = $log[4];
+        $nextStart = $data[$i + 1][3];
+
+        // Skip if next log is invalid
+        if (strtotime($data[$i + 1][3]) >= strtotime($data[$i + 1][4])) {
+            continue;
+        }
+
+        // Insert only if there is a positive gap
+        if (
+            strtotime($currentEnd) < strtotime($nextStart)
+        ) {
+
+            $result[] = [
+                $log[0],          // log id
+                1,                // Off duty
+                "Off duty",
+                $currentEnd,
+                $nextStart,
+                $log[5],
+            ];
+        }
     }
 
     return $result;
 }
 
-function insertHOSMissingLogs($data)
+function insertHOSMissingLogs(array $logs)
 {
+    if (empty($logs)) {
+        return [];
+    }
+
+    usort($logs, function ($a, $b) {
+        return strtotime($a[4]) <=> strtotime($b[4]);
+    });
 
     $result = [];
 
-    for ($i = 0; $i < count($data) - 1; $i++) {
+    $dayStart = Carbon::parse($logs[0][4])->copy()->startOfDay();
+    $dayEnd   = Carbon::parse($logs[0][4])->copy()->endOfDay();
 
-        // Add the current log to the result
+    /*
+    |--------------------------------------------------------------------------
+    | Gap before first log
+    |--------------------------------------------------------------------------
+    */
 
-        $result[] = $data[$i];
+    $firstStart = Carbon::parse($logs[0][4]);
 
-        // Check if the end_time of the current log matches the start_time of the next log
+    if ($dayStart->lt($firstStart)) {
 
-        $currentEndTime = $data[$i][5]; // End time at index 5
+        $seconds = $dayStart->diffInSeconds($firstStart);
 
-        $nextStartTime = $data[$i + 1][4]; // Start time at index 4
+        if ($seconds > 0) {
 
-        // If there's a mismatch, insert a new log
-        if ($currentEndTime !== $nextStartTime) {
-
-            // Calculate the duration between currentEndTime and nextStartTime
-
-            $start = DateTime::createFromFormat("h:i A", $currentEndTime);
-
-            $end = DateTime::createFromFormat("h:i A", $nextStartTime);
-
-            // Handle cases where the end time is on the next day
-            if ($end < $start) {
-
-                $end->modify("+1 day");
-            }
-
-            // Calculate the duration
-            $interval = $start->diff($end);
-
-            $duration = $interval->format("%H:%I:%S");
-
-            // Create the new log with the calculated duration
-            $newLog = [
-
-                $duration, // Calculated duration
-
-                "Off duty", // Same status
-
-                null, // Same null value
-
-                $data[$i][3], // Same location (A02)
-
-                $currentEndTime, // Start time is the end time of the current log
-
-                $nextStartTime, // End time is the start time of the next log
-
-                $data[$i][6], // Same GPS coordinates
-
-                $data[$i][7], // Same distance
-
-                $data[$i][8], // Same distance
-
-                $data[$i][9], // Same distance
-
+            $result[] = [
+                secondsToTime($seconds),
+                "Off duty",
+                null,
+                $logs[0][3],
+                $dayStart->format("Y-m-d H:i:s"),
+                $firstStart->format("Y-m-d H:i:s"),
+                $logs[0][6],
+                $logs[0][7],
+                $logs[0][8],
+                $logs[0][9],
             ];
-
-            $result[] = $newLog; // Add the new log to the result
-
         }
     }
 
-    // Add the last log
-    if (count($data) > 0) {
+    /*
+    |--------------------------------------------------------------------------
+    | Existing logs + middle gaps
+    |--------------------------------------------------------------------------
+    */
 
-        $result[] = $data[count($data) - 1];
+    $count = count($logs);
+
+    for ($i = 0; $i < $count; $i++) {
+
+        $current = $logs[$i];
+
+        $result[] = $current;
+
+        if ($i == $count - 1) {
+            continue;
+        }
+
+        $currentEnd = Carbon::parse($current[5]);
+        $nextStart  = Carbon::parse($logs[$i + 1][4]);
+
+        if ($currentEnd->lt($nextStart)) {
+
+            $seconds = $currentEnd->diffInSeconds($nextStart);
+
+            if ($seconds > 0) {
+
+                $result[] = [
+                    secondsToTime($seconds),
+                    "Off duty",
+                    null,
+                    $current[3],
+                    $currentEnd->format("Y-m-d H:i:s"),
+                    $nextStart->format("Y-m-d H:i:s"),
+                    $current[6],
+                    $current[7],
+                    $current[8],
+                    $current[9],
+                ];
+            }
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Gap after last log
+    |--------------------------------------------------------------------------
+    */
+
+    $last = end($logs);
+
+    $lastEnd = Carbon::parse($last[5]);
+
+    if ($lastEnd->lt($dayEnd)) {
+
+        $seconds = $lastEnd->diffInSeconds($dayEnd);
+
+        if ($seconds > 0) {
+
+            $result[] = [
+                secondsToTime($seconds),
+                "Off duty",
+                null,
+                $last[3],
+                $lastEnd->format("Y-m-d H:i:s"),
+                $dayEnd->format("Y-m-d H:i:s"),
+                $last[6],
+                $last[7],
+                $last[8],
+                $last[9],
+            ];
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Convert back for frontend
+    |--------------------------------------------------------------------------
+    */
+
+    foreach ($result as &$row) {
+
+        $row[4] = Carbon::parse($row[4])->format("h:i:s A");
+        $row[5] = Carbon::parse($row[5])->format("h:i:s A");
     }
 
     return $result;
 }
+
 function check_log_driver_exist($driverId, $create, $last, $logId)
 {
 
@@ -13207,7 +13023,6 @@ function shift_cycle_start_check(
                 }
             }
         }
-        // }
     } else {
 
         $shift_start = 1;
@@ -13551,21 +13366,35 @@ function computeLineCheckValue(string $line): string
 
 function driver_log_time_data_edit($userId, $create, $last, $currentTime, $log)
 {
+    if (!$log) {
+        return false;
+    }
 
-    if ($log) {
+    $create = Carbon::parse($create);
+    $last = Carbon::parse($last);
 
-        $logId = $log->id;
+    DB::transaction(function () use ($userId, $create, $last, $currentTime) {
 
-        $create = Carbon::parse($create);
+        /*
+        |--------------------------------------------------------------------------
+        | Delete logs completely inside edited range
+        |--------------------------------------------------------------------------
+        */
+        DriverShiftLog::where('driver_id', $userId)
+            ->where('start_log_time', '>=', $create)
+            ->where('end_log_time', '<=', $last)
+            ->delete();
 
-        $last = Carbon::parse($last);
-
-        $driverLog = DriverShiftLog::where('driver_id', $userId)
-            ->where('id', '!=', $logId)
+        /*
+        |--------------------------------------------------------------------------
+        | Reload remaining logs
+        |--------------------------------------------------------------------------
+        */
+        $driverLogs = DriverShiftLog::where('driver_id', $userId)
             ->orderBy('start_log_time')
             ->get();
 
-        foreach ($driverLog as $logs) {
+        foreach ($driverLogs as $logs) {
 
             $start = Carbon::parse($logs->start_log_time);
 
@@ -13573,63 +13402,117 @@ function driver_log_time_data_edit($userId, $create, $last, $currentTime, $log)
                 ? Carbon::parse($logs->end_log_time)
                 : Carbon::parse($currentTime);
 
-            // CASE 1: fully inside new range → delete
-            if ($start >= $create && $end <= $last) {
+            /*
+            |--------------------------------------------------------------------------
+            | Existing log fully covers edited range
+            |--------------------------------------------------------------------------
+            */
+            if ($start->lt($create) && $end->gt($last)) {
 
-                $logs->delete();
-                continue;
-            }
+                $oldEnd = $end->copy();
 
-            // CASE 2: split required
-            if ($start < $create && $end > $last) {
-
-                // update first part
+                // Left piece
                 $logs->update([
                     'end_log_time' => $create,
-                    'end_log_time_unix' => $create->timestamp
+                    'end_log_time_unix' => $create->timestamp,
                 ]);
 
-                // create second part
+                // Right piece
                 DriverShiftLog::create([
                     'driver_id' => $logs->driver_id,
                     'vehicle_id' => $logs->vehicle_id,
-                    'start_log_time' => $last,
-                    'end_log_time' => $end,
-                    'start_log_time_unix' => $last->timestamp,
-                    'end_log_time_unix' => $end->timestamp,
                     'current_shift_status' => $logs->current_shift_status,
+                    'start_log_time' => $last,
+                    'end_log_time' => $oldEnd,
+                    'start_log_time_unix' => $last->timestamp,
+                    'end_log_time_unix' => $oldEnd->timestamp,
                     'location_name' => $logs->location_name,
-                    'location_end' => $logs->location_end
+                    'location_end' => $logs->location_end,
+                    'notes' => $logs->notes,
+                    'system_entry' => $logs->system_entry,
+                    'is_add_approved' => $logs->is_add_approved,
                 ]);
 
                 continue;
             }
 
-            // CASE 3: overlap start
-            if ($start < $create && $end > $create) {
+            /*
+            |--------------------------------------------------------------------------
+            | Overlap at end
+            |--------------------------------------------------------------------------
+            */
+            if (
+                $start->lt($create) &&
+                $end->gt($create) &&
+                $end->lte($last)
+            ) {
 
                 $logs->update([
                     'end_log_time' => $create,
-                    'end_log_time_unix' => $create->timestamp
+                    'end_log_time_unix' => $create->timestamp,
                 ]);
+
+                continue;
             }
 
-            // CASE 4: overlap end
-            if ($start < $last && $end > $last) {
+            /*
+            |--------------------------------------------------------------------------
+            | Overlap at beginning
+            |--------------------------------------------------------------------------
+            */
+            if (
+                $start->gte($create) &&
+                $start->lt($last) &&
+                $end->gt($last)
+            ) {
 
                 $logs->update([
                     'start_log_time' => $last,
-                    'start_log_time_unix' => $last->timestamp
+                    'start_log_time_unix' => $last->timestamp,
                 ]);
+
+                continue;
             }
         }
 
-        return true;
+        /*
+        |--------------------------------------------------------------------------
+        | Remove invalid logs
+        |--------------------------------------------------------------------------
+        */
+        DriverShiftLog::where('driver_id', $userId)
+            ->where(function ($q) {
+                $q->whereColumn('start_log_time', '>=', 'end_log_time')
+                    ->orWhereColumn('start_log_time_unix', '>=', 'end_log_time_unix');
+            })
+            ->delete();
 
-    }
+        /*
+        |--------------------------------------------------------------------------
+        | Remove duplicate logs
+        |--------------------------------------------------------------------------
+        */
+        $logs = DriverShiftLog::where('driver_id', $userId)
+            ->orderBy('start_log_time')
+            ->get();
 
-    return false;
+        $seen = [];
 
+        foreach ($logs as $item) {
+
+            $key = $item->current_shift_status . '_' .
+                $item->start_log_time . '_' .
+                $item->end_log_time;
+
+            if (isset($seen[$key])) {
+                $item->delete();
+            } else {
+                $seen[$key] = true;
+            }
+        }
+    });
+
+    return true;
 }
 
 function shift_cycle_start_check_edit(
@@ -14075,11 +13958,12 @@ function log_add_unidentified_approval($log, $userId, $currentTime, $type)
     $currentTime = Carbon::parse($currentTime);
     $create = Carbon::parse($log->start_log_time);
 
-    $existDriverLog = DriverShiftLog::where("driver_id", $userId)
-        ->where("id", "!=", $logId)
+    // Check if another driver log already has the same start/end time
+    $existDriverLog = DriverShiftLog::where('driver_id', $userId)
+        ->where('id', '!=', $logId)
         ->where(function ($q) use ($create) {
-            $q->where("start_log_time", $create)
-                ->orWhere("end_log_time", $create);
+            $q->where('start_log_time', $create)
+                ->orWhere('end_log_time', $create);
         })
         ->first();
 
@@ -14088,38 +13972,44 @@ function log_add_unidentified_approval($log, $userId, $currentTime, $type)
         return;
     }
 
+    // Find the existing log which contains the new log start time
     $logBtw = DriverShiftLog::where('driver_id', $userId)
+        ->where('id', '!=', $logId)
         ->where('start_log_time', '<', $create)
-        ->whereRaw('COALESCE(end_log_time, ?) > ?', [$currentTime, $create])
+        ->where(function ($q) use ($create, $currentTime) {
+            $q->where('end_log_time', '>', $create)
+                ->orWhere(function ($q) use ($create, $currentTime) {
+                    $q->whereNull('end_log_time')
+                        ->where('end_log_time', '>', $create);
+                });
+        })
         ->first();
 
     if (!$logBtw) {
         return;
     }
 
-    $endTime = $logBtw->end_log_time;
+    // Store the old log's end time before changing it
+    $oldEndTime = $logBtw->end_log_time;
 
-    $endLogTime = $endTime
-        ? Carbon::parse($endTime)
+    $endLogTime = $oldEndTime
+        ? Carbon::parse($oldEndTime)
         : $currentTime;
 
-    if ($endTime) {
-        $log->update([
-            "end_log_time" => $endLogTime,
-            "end_log_time_unix" => $endLogTime->timestamp
-        ]);
-    }
-
-    $log->update([
-        "is_unidentified" => 0,
-        "is_add_approved" => 1,
-        "is_edit" => 1,
-        "is_active" => 1,
+    // Close the previous log at the new log's start time
+    $logBtw->update([
+        'end_log_time' => $create,
+        'end_log_time_unix' => $create->timestamp,
     ]);
 
-    $logBtw->update([
-        "end_log_time" => $create,
-        "end_log_time_unix" => $create->timestamp
+    // Update the unidentified log
+    $log->update([
+        'end_log_time' => $endLogTime,
+        'end_log_time_unix' => $endLogTime->timestamp,
+        'is_unidentified' => 0,
+        'is_add_approved' => 1,
+        'is_edit' => 1,
+        'is_active' => 1,
     ]);
 }
 
