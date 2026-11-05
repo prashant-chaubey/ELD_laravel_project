@@ -23,13 +23,29 @@ class BluetoothAPIController extends Controller
     {
         $driver = Auth::user();
 
+        if (!$driver) {
+            return response()->json([
+                'status' => 'failure',
+                'statusCode' => 401,
+                'message' => 'Unauthorized access',
+            ], 401);
+        }
+
+        $parent = $driver->parent;
+
+        $timezone = $parent->timezone;
+
+        $currentTime = Carbon::now()->setTimezone($timezone)->toDateTimeLocalString();
+
+        $currentTime = Carbon::parse($currentTime);
+
         $requestLog = [
-            'request_url'     => $request->fullUrl(),
-            'request_method'  => $request->method(),
+            'request_url' => $request->fullUrl(),
+            'request_method' => $request->method(),
             'request_headers' => json_encode($request->headers->all()),
-            'request_data'    => json_encode($request->all()),
-            'ip_address'      => $request->ip(),
-            'created_by'      => $driver?->id,
+            'request_data' => json_encode($request->all()),
+            'ip_address' => $request->ip(),
+            'created_by' => $driver?->id,
         ];
 
         try {
