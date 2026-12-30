@@ -99,6 +99,8 @@ Route::middleware(['auth:mobileAPI', 'DrCheckMobile', 'mobileAPI'])->group(funct
 
     Route::post('insert/bluetooth-data', [BluetoothAPIController::class, "create"]);
 
+    Route::post('insert/bulk/bluetooth-data', [BluetoothAPIController::class, "create_bulk"]);
+
     Route::post('setting/mobile/change/password', [SettingMobileAPIController::class, 'setting_change_password']);
 
     Route::get('setting/mobile/carrier/data', [SettingMobileAPIController::class, 'setting_carrier_data']);
