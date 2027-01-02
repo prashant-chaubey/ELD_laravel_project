@@ -71,7 +71,7 @@ class LoginMobileApiController extends Controller
                         try {
                             if ($oldToken) {
 
-                                Http::post('https://lms.learningink.com/socket/broadcast-force-logout', [
+                                Http::post('https://eld.learningink.com/socket/broadcast-force-logout', [
                                     'sendType' => 'change-duty-status',
                                     'driverId' => $user->id,
                                     'token'    => $oldToken,

@@ -210,7 +210,7 @@ class BluetoothAPIController extends Controller
                 )
             ) {
                 Http::post(
-                    'https://lms.learningink.com/socket/broadcast-duty-status',
+                    'https://eld.learningink.com/socket/broadcast-duty-status',
                     [
                         'sendType' => 'change-duty-status',
                         'driverId' => $driverId,
@@ -603,7 +603,7 @@ class BluetoothAPIController extends Controller
         $seconds = abs($end->timestamp - $start->timestamp);
         $timeData = driver_log_time($driverId, $currentTime);
 
-        Http::timeout(5)->post('https://lms.learningink.com/socket/broadcast-duty-status', [
+        Http::timeout(5)->post('https://eld.learningink.com/socket/broadcast-duty-status', [
             'sendType' => 'change-duty-status',
             'driverId' => $driverId,
             'vehicle' => $segment['vehicle'],
